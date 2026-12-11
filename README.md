@@ -1,24 +1,35 @@
-# Golang References
+# Golang Daily
 
-## CodeGym
+## 1. GOlang Runtime & Execution Architecture
 
-### Day 1: 16 Aug 2025
+- No virtual machine
+- No bytecode
+- AOT(ahead-of-time) compilation directly to OS Machine Code
 
-> Application to manage codegym track
+![Golang Runtime and Execution Architecture](golang-runtime-architecture.png)
 
-**Entities:**
+### Stage 1: Build Time
 
-- Day: date, completed/not-completed
+Go Source -> Compiler Frontend (Scanner -> Parser -> AST) -> Compiler Middle & Backend (SSA Optimization & Machine Code Generation - x86-64/ARM64) -> Static Linker ( Embeds Go RunTime & dependencies into library) -> Single Native Executable Binary (100% standalone)
 
-```json
-{
-  "date": "YYYY-mm-dd",
-  "completed": 0
+### Stage 2: Runtime Execution (Directly on OS & CPU - No VM / Interpreter)
+
+> Embedded Go RunTime
+
+- Goroutine Scheduler: ultra-lightweight concurrency, million of Goroutines on few OS Threads
+- Go Network Poller(Netpoller): asynchronous Non-blocking I/O using epoll/kqueue/IOCP
+- Garbage Collector(GC): concurrent mark-and-sweep sub-millisecond pauses (<1ms)
+
+## 2. Go Program Structure
+
+```go
+package main
+fn main(){
+    
 }
 ```
 
-**Todo:**
+## Terms
 
-- Init rest api project
-- Add ORM
-- Add service
+- AST : abstract syntax tree
+- epoll/kqueue/IOCP: ???
